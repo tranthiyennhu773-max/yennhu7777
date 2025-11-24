@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bài tập 2 - Form đăng ký</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== FIX CHECKBOX CÙNG HÀNG ==== */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Bài tập 2 - Form đăng ký</h1>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+
+  <main class="container">
+    <div class="form-wrapper">
+      <form id="registerForm" class="form">
+
+        <label>Họ và tên
+          <input type="text" id="fullname" required />
+        </label>
+
+        <label>Email
+          <input type="email" id="email" required />
+        </label>
+
+        <label>Mật khẩu
+          <input type="password" id="password" required />
+        </label>
+
+        <!-- CHECKBOX CHUẨN ĐÃ FIX -->
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree" />
+          <label for="agree" style="margin:0; cursor:pointer;">Đồng ý điều khoản</label>
+        </div>
+
+        <button type="submit">Đăng ký</button>
+        <p id="formMessage" class="muted"></p>
+
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Bài tập 2</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullname = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const agree = document.getElementById('agree').checked;
+        window.app.handleRegister({fullname, email, password, agree});
+      });
+    });
+  </script>
+</body>
+</html>

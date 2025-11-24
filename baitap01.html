@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bài tập 1 - Danh sách sản phẩm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Bài tập 1 - Danh sách sản phẩm</h1>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="search-row">
+        <input id="search" placeholder="Tìm sản phẩm theo tên..." aria-label="Tìm sản phẩm" />
+        <button id="btnSearch">Tìm</button>
+      </div>
+
+      <p id="searchResult" class="muted"></p>
+
+      <div id="products" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Bài tập 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Tạo mảng sản phẩm NGAY TRONG FILE
+    const sampleProducts = [
+      { id: 1, name: "Laptop ASUS ROG Strix", price: 24990000, desc: "Gaming laptop 16GB RAM" },
+      { id: 2, name: "Chuột Logitech G502", price: 1290000, desc: "Chuột gaming chính xác" },
+      { id: 3, name: "Bàn phím Keychron K2", price: 2790000, desc: "Hot-swap, wireless" },
+      { id: 4, name: "Màn hình Samsung 27 144Hz", price: 4990000, desc: "Tần số quét 144Hz" },
+      { id: 5, name: "Tai nghe SteelSeries Arctis 7", price: 2990000, desc: "Wireless, pin trâu" }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Hiển thị 5 sản phẩm ngay khi load
+      window.app.renderProducts(sampleProducts);
+
+      // Chức năng tìm kiếm
+      const input = document.getElementById("search");
+      const btn = document.getElementById("btnSearch");
+
+      btn.addEventListener("click", () =>
+        window.app.searchProducts(input.value)
+      );
+
+      input.addEventListener("keyup", (e) => {
+        if (e.key === "Enter") window.app.searchProducts(input.value);
+      });
+    });
+  </script>
+
+</body>
+</html>

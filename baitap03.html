@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bài tập 3 - Countdown Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header"><h1>Bài tập 3 - Countdown 10 phút</h1><nav><a href="index.html">Home</a></nav></header>
+
+  <main class="container">
+    <div class="timer">
+      <div id="countdown">10:00</div>
+
+      <!-- Nút được căn ngang -->
+      <div class="controls-row">
+        <button id="startBtn">Bắt đầu</button>
+        <button id="pauseBtn">Tạm dừng</button>
+        <button id="resetBtn">Đặt lại</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Hết thời gian!</h3>
+      <p>Đã chạy hết 10 phút.</p>
+      <button id="closeModal">Đóng</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><p>&copy; Bài tập 3</p></footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.app.initTimer(10*60);
+    });
+  </script>
+</body>
+</html>
